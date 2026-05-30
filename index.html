@@ -1,0 +1,1371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AOIT — Wootton High School</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f0f4f8;
+    --bg-2: #e4ecf4;
+    --surface: #ffffff;
+    --surface-2: #dce6f0;
+    --accent: #2a6496;
+    --accent-light: #4a90c4;
+    --accent-dim: #8ab4d4;
+    --text-primary: #1a2a3a;
+    --text-secondary: #4a6070;
+    --text-muted: #7a9aae;
+    --border: rgba(42, 100, 150, 0.15);
+    --grid-line: rgba(42, 100, 150, 0.07);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text-primary);
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(var(--grid-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 56px;
+    height: 64px;
+    background: rgba(240, 244, 248, 0.88);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 36px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 12.5px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+  .nav-links a.active { color: var(--accent); }
+
+  .nav-closed {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    background: transparent;
+    border: 1px solid var(--border);
+    padding: 8px 18px;
+    cursor: default;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .nav-closed-dot {
+    width: 6px; height: 6px;
+    background: #c0392b;
+    border-radius: 50%;
+    display: inline-block;
+    opacity: 0.75;
+  }
+
+  /* ─── HERO ─── */
+  #hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0 56px;
+    overflow: hidden;
+    z-index: 1;
+  }
+
+  .hero-eyebrow {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--accent-dim);
+    margin-bottom: 28px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeUp 0.8s 0.2s forwards;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: block;
+    width: 32px; height: 1px;
+    background: var(--accent-dim);
+  }
+
+  .hero-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(52px, 8vw, 110px);
+    font-weight: 800;
+    line-height: 0.92;
+    letter-spacing: -0.03em;
+    color: var(--text-primary);
+    max-width: 900px;
+    margin-bottom: 48px;
+    opacity: 0;
+    transform: translateY(30px);
+    animation: fadeUp 0.9s 0.35s forwards;
+  }
+  .hero-title .line-2 { color: var(--accent); display: block; }
+
+  .hero-subtitle {
+    font-size: 15px;
+    font-weight: 300;
+    line-height: 1.7;
+    color: var(--text-secondary);
+    max-width: 480px;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeUp 0.8s 0.55s forwards;
+  }
+
+  .hero-scroll-hint {
+    position: absolute;
+    bottom: 40px; left: 56px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    opacity: 0;
+    animation: fadeUp 0.8s 1.1s forwards;
+  }
+  .scroll-line {
+    width: 40px; height: 1px;
+    background: var(--accent-dim);
+    position: relative;
+    overflow: hidden;
+  }
+  .scroll-line::after {
+    content: '';
+    position: absolute;
+    left: -100%; top: 0;
+    width: 100%; height: 100%;
+    background: var(--accent);
+    animation: scrollPulse 2s 1.5s infinite;
+  }
+
+  .hero-deco {
+    position: absolute;
+    right: -60px; top: 50%;
+    transform: translateY(-50%);
+    width: 560px; height: 560px;
+    opacity: 0;
+    animation: fadeIn 1.2s 0.6s forwards;
+    pointer-events: none;
+  }
+  .hero-deco svg { width: 100%; height: 100%; }
+
+  /* ─── TICKER ─── */
+  .ticker-wrap {
+    position: relative; z-index: 1;
+    background: var(--accent);
+    padding: 14px 0;
+    overflow: hidden;
+    white-space: nowrap;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+  .ticker-track {
+    display: inline-flex;
+    animation: ticker 28s linear infinite;
+  }
+  .ticker-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 28px;
+    padding: 0 28px;
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.75);
+  }
+  .ticker-dot {
+    width: 4px; height: 4px;
+    background: rgba(255,255,255,0.4);
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* ─── SHARED SECTION STYLES ─── */
+  section { position: relative; z-index: 1; }
+
+  .section-label {
+    font-family: 'Syne', sans-serif;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-label::before {
+    content: '';
+    display: block;
+    width: 20px; height: 1px;
+    background: var(--accent);
+  }
+
+  /* ─── OVERVIEW ─── */
+  #overview {
+    padding: 120px 56px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+    max-width: 1300px;
+    margin: 0 auto;
+  }
+
+  .overview-heading {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(32px, 3.5vw, 52px);
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+    color: var(--text-primary);
+    margin-bottom: 32px;
+  }
+
+  .overview-body {
+    font-size: 15.5px;
+    font-weight: 300;
+    line-height: 1.75;
+    color: var(--text-secondary);
+  }
+  .overview-body p + p { margin-top: 20px; }
+
+  .stat-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    margin-top: 16px;
+  }
+  .stat-cell {
+    background: var(--surface);
+    padding: 32px 28px;
+  }
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 42px;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  .stat-label {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    line-height: 1.4;
+  }
+
+  /* ─── MARQUEE ─── */
+  .marquee-section {
+    padding: 48px 0;
+    background: var(--bg-2);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    overflow: hidden;
+  }
+  .marquee-track {
+    display: flex;
+    white-space: nowrap;
+    animation: marqueeLeft 35s linear infinite;
+  }
+  .marquee-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 40px;
+    padding: 0 40px;
+    flex-shrink: 0;
+  }
+  .marquee-word {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(36px, 5vw, 64px);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: transparent;
+    -webkit-text-stroke: 1.5px var(--accent-dim);
+    text-transform: uppercase;
+  }
+  .marquee-slash {
+    font-family: 'Syne', sans-serif;
+    font-size: 48px;
+    font-weight: 300;
+    color: var(--accent-dim);
+    opacity: 0.4;
+  }
+
+  /* ─── PATHWAYS SECTION ─── */
+  #pathways {
+    padding: 120px 56px;
+    max-width: 1300px;
+    margin: 0 auto;
+  }
+
+  .pathway-header {
+    margin-bottom: 56px;
+  }
+  .pathway-heading {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(28px, 3vw, 44px);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.1;
+    margin-bottom: 16px;
+  }
+  .pathway-intro {
+    font-size: 15px;
+    font-weight: 300;
+    color: var(--text-secondary);
+    line-height: 1.7;
+    max-width: 640px;
+  }
+
+  /* Tech credit banner */
+  .tech-credit-bar {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    padding: 24px 32px;
+    margin-bottom: 48px;
+    display: flex;
+    gap: 24px;
+    align-items: flex-start;
+  }
+  .tech-credit-icon {
+    color: var(--accent);
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .tech-credit-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-primary);
+    margin-bottom: 8px;
+  }
+  .tech-credit-body {
+    font-size: 14px;
+    font-weight: 300;
+    line-height: 1.65;
+    color: var(--text-secondary);
+  }
+
+  /* pathway accordion */
+  .pathway-accordion { display: flex; flex-direction: column; gap: 2px; }
+
+  .pathway-panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    overflow: hidden;
+  }
+
+  .pathway-panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 28px 36px;
+    cursor: pointer;
+    user-select: none;
+    transition: background 0.2s;
+    gap: 20px;
+  }
+  .pathway-panel-header:hover { background: #f5f9fd; }
+
+  .pathway-panel-left {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .pathway-panel-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: var(--accent-dim);
+    min-width: 28px;
+  }
+
+  .pathway-panel-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--text-primary);
+  }
+
+  .pathway-panel-tags {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .ptag {
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    border: 1px solid var(--accent-dim);
+    padding: 4px 10px;
+    opacity: 0.8;
+  }
+
+  .pathway-chevron {
+    color: var(--accent-dim);
+    transition: transform 0.3s ease;
+    flex-shrink: 0;
+  }
+  .pathway-panel.open .pathway-chevron { transform: rotate(180deg); }
+
+  .pathway-panel-body {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.45s cubic-bezier(0.22,1,0.36,1);
+  }
+  .pathway-panel.open .pathway-panel-body { max-height: 800px; }
+
+  .pathway-panel-inner {
+    padding: 0 36px 36px 36px;
+    border-top: 1px solid var(--border);
+  }
+
+  .pathway-desc {
+    font-size: 14.5px;
+    font-weight: 300;
+    line-height: 1.75;
+    color: var(--text-secondary);
+    margin: 24px 0 28px;
+    max-width: 680px;
+  }
+
+  /* course table */
+  .course-table {
+    width: 100%;
+    border-collapse: collapse;
+    border: 1px solid var(--border);
+  }
+  .course-table thead tr {
+    background: var(--bg-2);
+  }
+  .course-table th {
+    padding: 12px 20px;
+    text-align: left;
+    font-family: 'Syne', sans-serif;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    border-bottom: 1px solid var(--border);
+  }
+  .course-table td {
+    padding: 14px 20px;
+    font-size: 13.5px;
+    font-weight: 300;
+    color: var(--text-secondary);
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  .course-table tr:last-child td { border-bottom: none; }
+  .course-table td:first-child {
+    font-weight: 500;
+    color: var(--text-primary);
+    white-space: nowrap;
+  }
+  .course-code {
+    font-size: 11px;
+    font-family: 'Syne', sans-serif;
+    color: var(--text-muted);
+    letter-spacing: 0.06em;
+    display: block;
+    margin-top: 3px;
+  }
+
+  /* ─── TIMELINE ─── */
+  #timeline {
+    padding: 120px 56px;
+    background: var(--text-primary);
+    color: rgb(255, 255, 255);
+    overflow: hidden;
+  }
+  .timeline-inner { max-width: 1300px; margin: 0 auto; }
+
+  .timeline-label {
+    font-family: 'Syne', sans-serif;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--accent-dim);
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .timeline-label::before {
+    content: '';
+    display: block;
+    width: 20px; height: 1px;
+    background: var(--accent-dim);
+  }
+  .timeline-heading {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(28px, 3.5vw, 48px);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    margin-bottom: 72px;
+    max-width: 560px;
+    line-height: 1.1;
+  }
+  .timeline-steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    position: relative;
+  }
+  .timeline-steps::before {
+    content: '';
+    position: absolute;
+    top: 22px; left: 20px; right: 20px;
+    height: 1px;
+    background: rgba(255,255,255,0.12);
+  }
+  .timeline-step { padding: 0 24px 0 0; position: relative; }
+  .step-dot {
+    width: 44px; height: 44px;
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 28px;
+    background: var(--text-primary);
+    position: relative; z-index: 1;
+  }
+  .step-dot-inner {
+    width: 10px; height: 10px;
+    background: var(--accent-light);
+    border-radius: 50%;
+  }
+  .step-year {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent-dim);
+    margin-bottom: 10px;
+  }
+  .step-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: rgb(22, 28, 88);
+    margin-bottom: 12px;
+    line-height: 1.3;
+  }
+  .step-desc {
+    font-size: 13.5px;
+    font-weight: 300;
+    line-height: 1.65;
+    color: rgba(33, 39, 54, 0.5);
+  }
+
+  /* ─── GRADES SECTION ─── */
+  #grades {
+    padding: 120px 56px;
+    max-width: 1300px;
+    margin: 0 auto;
+  }
+
+  .grades-header { margin-bottom: 56px; }
+
+  .grades-heading {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(28px, 3vw, 44px);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.1;
+    margin-bottom: 16px;
+  }
+
+  .grades-intro {
+    font-size: 15px;
+    font-weight: 300;
+    color: var(--text-secondary);
+    line-height: 1.7;
+    max-width: 640px;
+    margin-bottom: 28px;
+  }
+
+  .grades-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Syne', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    text-decoration: none;
+    border-bottom: 1px solid var(--accent-dim);
+    padding-bottom: 2px;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .grades-link:hover { color: var(--accent-light); border-color: var(--accent-light); }
+  .grades-link svg { width: 14px; height: 14px; }
+
+  /* grade year cards */
+  .grade-year-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    margin-top: 48px;
+  }
+
+  .grade-year-card {
+    background: var(--surface);
+    padding: 36px 28px;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.2s;
+  }
+  .grade-year-card:hover { background: #f5f9fd; }
+
+  .grade-year-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 3px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease;
+  }
+  .grade-year-card:hover::before { transform: scaleX(1); }
+
+  .grade-year-label {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent-dim);
+    margin-bottom: 16px;
+  }
+
+  .grade-year-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 18px;
+  }
+
+  .grade-tasks {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .grade-task {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    font-size: 13.5px;
+    font-weight: 300;
+    line-height: 1.5;
+    color: var(--text-secondary);
+  }
+  .grade-task::before {
+    content: '—';
+    color: var(--accent-dim);
+    flex-shrink: 0;
+    font-weight: 400;
+    margin-top: 1px;
+  }
+
+  .grade-more-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 18px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    text-decoration: none;
+    opacity: 0.75;
+    transition: opacity 0.2s;
+  }
+  .grade-more-link:hover { opacity: 1; }
+
+  /* ─── CONTACT ─── */
+  #contact {
+    padding: 100px 56px;
+    max-width: 1300px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 60px;
+    border-bottom: 1px solid var(--border);
+  }
+  .contact-left { flex: 1; }
+  .contact-heading {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(28px, 3vw, 44px);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.1;
+    margin-bottom: 16px;
+  }
+  .contact-sub {
+    font-size: 15px;
+    font-weight: 300;
+    color: var(--text-secondary);
+    line-height: 1.6;
+  }
+  .contact-right { flex-shrink: 0; }
+  .contact-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    background: var(--accent);
+    color: white;
+    text-decoration: none;
+    padding: 18px 32px;
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: background 0.2s, gap 0.2s;
+  }
+  .contact-btn:hover { background: var(--accent-light); gap: 20px; }
+  .contact-btn svg { width: 18px; height: 18px; }
+
+  /* ─── FOOTER ─── */
+  footer {
+    position: relative; z-index: 1;
+    background: var(--text-primary);
+    padding: 40px 56px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .footer-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+  }
+  .footer-copy {
+    font-size: 12px;
+    color: rgba(255,255,255,0.3);
+    letter-spacing: 0.04em;
+  }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeIn { to { opacity: 1; } }
+  @keyframes scrollPulse { 0%{left:-100%} 100%{left:100%} }
+  @keyframes ticker { 0%{transform:translateX(0)} 100%{transform:translateX(-50%)} }
+  @keyframes marqueeLeft { 0%{transform:translateX(0)} 100%{transform:translateX(-50%)} }
+
+  /* ─── SCROLL REVEALS ─── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(36px);
+    transition: opacity 0.7s cubic-bezier(0.22,1,0.36,1), transform 0.7s cubic-bezier(0.22,1,0.36,1);
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-left {
+    opacity: 0; transform: translateX(-40px);
+    transition: opacity 0.7s cubic-bezier(0.22,1,0.36,1), transform 0.7s cubic-bezier(0.22,1,0.36,1);
+  }
+  .reveal-left.visible { opacity: 1; transform: translateX(0); }
+  .reveal-right {
+    opacity: 0; transform: translateX(40px);
+    transition: opacity 0.7s cubic-bezier(0.22,1,0.36,1), transform 0.7s cubic-bezier(0.22,1,0.36,1);
+  }
+  .reveal-right.visible { opacity: 1; transform: translateX(0); }
+  .delay-1 { transition-delay: 0.1s; }
+  .delay-2 { transition-delay: 0.2s; }
+  .delay-3 { transition-delay: 0.3s; }
+  .delay-4 { transition-delay: 0.4s; }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 1000px) {
+    nav { padding: 0 24px; }
+    .nav-links { display: none; }
+    #hero, #overview, #pathways, #grades, #timeline, #contact { padding-left: 24px; padding-right: 24px; }
+    #overview { grid-template-columns: 1fr; gap: 48px; }
+    .timeline-steps { grid-template-columns: 1fr 1fr; gap: 40px; }
+    .timeline-steps::before { display: none; }
+    .grade-year-grid { grid-template-columns: 1fr 1fr; }
+    #contact { flex-direction: column; align-items: flex-start; }
+    .hero-deco { display: none; }
+    footer { flex-direction: column; gap: 12px; text-align: center; }
+  }
+  @media (max-width: 600px) {
+    .grade-year-grid { grid-template-columns: 1fr; }
+    .timeline-steps { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="nav-logo">AOIT · Wootton</a>
+  <ul class="nav-links">
+    <li><a href="#hero">Home</a></li>
+    <li><a href="#pathways">Pathways</a></li>
+    <li><a href="#internship">Internship</a></li>
+    <li><a href="#grades">Grades</a></li>
+  </ul>
+  <div class="nav-closed">
+    <span class="nav-closed-dot"></span>
+    Applications Currently Closed
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-eyebrow">Academy of Information Technology</div>
+  <h1 class="hero-title">
+    Wootton
+    <span class="line-2">High School</span>
+  </h1>
+  <p class="hero-subtitle">Preparing students for careers in today's digital workforce through technical certifications, real-world internships, and a rigorous academic pathway.</p>
+  <div class="hero-scroll-hint">
+    <div class="scroll-line"></div>
+    Scroll to explore
+  </div>
+  <div class="hero-deco">
+    <svg viewBox="0 0 500 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="250" cy="250" r="220" stroke="#2a6496" stroke-width="0.5" stroke-dasharray="4 8" opacity="0.3"/>
+      <circle cx="250" cy="250" r="170" stroke="#2a6496" stroke-width="0.5" opacity="0.15"/>
+      <circle cx="250" cy="250" r="110" stroke="#4a90c4" stroke-width="0.5" stroke-dasharray="2 6" opacity="0.25"/>
+      <line x1="30" y1="250" x2="470" y2="250" stroke="#2a6496" stroke-width="0.5" opacity="0.2"/>
+      <line x1="250" y1="30" x2="250" y2="470" stroke="#2a6496" stroke-width="0.5" opacity="0.2"/>
+      <line x1="90" y1="90" x2="410" y2="410" stroke="#2a6496" stroke-width="0.5" opacity="0.12"/>
+      <line x1="410" y1="90" x2="90" y2="410" stroke="#2a6496" stroke-width="0.5" opacity="0.12"/>
+      <circle cx="250" cy="250" r="6" fill="#4a90c4" opacity="0.9"/>
+      <circle cx="250" cy="250" r="16" stroke="#4a90c4" stroke-width="1" fill="none" opacity="0.4"/>
+      <circle cx="250" cy="80" r="5" fill="#2a6496" opacity="0.7"/>
+      <circle cx="250" cy="420" r="5" fill="#2a6496" opacity="0.7"/>
+      <circle cx="80" cy="250" r="5" fill="#2a6496" opacity="0.7"/>
+      <circle cx="420" cy="250" r="5" fill="#2a6496" opacity="0.7"/>
+      <circle cx="139" cy="139" r="4" fill="#4a90c4" opacity="0.5"/>
+      <circle cx="361" cy="361" r="4" fill="#4a90c4" opacity="0.5"/>
+      <circle cx="361" cy="139" r="4" fill="#4a90c4" opacity="0.5"/>
+      <circle cx="139" cy="361" r="4" fill="#4a90c4" opacity="0.5"/>
+      <line x1="250" y1="250" x2="250" y2="80" stroke="#4a90c4" stroke-width="0.8" opacity="0.35"/>
+      <line x1="250" y1="250" x2="420" y2="250" stroke="#4a90c4" stroke-width="0.8" opacity="0.35"/>
+      <line x1="250" y1="250" x2="139" y2="139" stroke="#4a90c4" stroke-width="0.8" opacity="0.3"/>
+      <line x1="250" y1="250" x2="361" y2="139" stroke="#4a90c4" stroke-width="0.8" opacity="0.3"/>
+    </svg>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-wrap" aria-hidden="true">
+  <div class="ticker-track">
+    <span class="ticker-item">CompTIA A+ <span class="ticker-dot"></span></span>
+    <span class="ticker-item">Network+ Certification <span class="ticker-dot"></span></span>
+    <span class="ticker-item">NAFTrack Certification <span class="ticker-dot"></span></span>
+    <span class="ticker-item">80-Hour Internship <span class="ticker-dot"></span></span>
+    <span class="ticker-item">Cybersecurity <span class="ticker-dot"></span></span>
+    <span class="ticker-item">Web Development <span class="ticker-dot"></span></span>
+    <span class="ticker-item">Digital Workforce <span class="ticker-dot"></span></span>
+    <span class="ticker-item">CCENT Certification <span class="ticker-dot"></span></span>
+    <span class="ticker-item">CompTIA A+ <span class="ticker-dot"></span></span>
+    <span class="ticker-item">Network+ Certification <span class="ticker-dot"></span></span>
+    <span class="ticker-item">NAFTrack Certification <span class="ticker-dot"></span></span>
+    <span class="ticker-item">80-Hour Internship <span class="ticker-dot"></span></span>
+    <span class="ticker-item">Cybersecurity <span class="ticker-dot"></span></span>
+    <span class="ticker-item">Web Development <span class="ticker-dot"></span></span>
+    <span class="ticker-item">Digital Workforce <span class="ticker-dot"></span></span>
+    <span class="ticker-item">CCENT Certification <span class="ticker-dot"></span></span>
+  </div>
+</div>
+
+<!-- OVERVIEW -->
+<section id="overview">
+  <div class="reveal-left">
+    <div class="section-label">Program Overview</div>
+    <h2 class="overview-heading">Building the digital workforce of tomorrow</h2>
+    <div class="overview-body">
+      <p>The Academy of Information Technology (AOIT) at Wootton High School is a program of study that introduces students to the broad career opportunities available in today's digital workforce.</p>
+      <p>The program equips students with personal analytical, technical, and communication skills needed for success. By providing a new context for learning, the academy helps build the motivation, confidence, and sense of personal worth that will help students from all backgrounds to succeed in high school and beyond.</p>
+      <p>Most students apply in the winter of 8th grade. Current 9th graders enrolled in a qualifying course may apply in early fall (space permitting). Applications open each January for the following school year.</p>
+    </div>
+  </div>
+  <div class="reveal-right">
+    <div class="stat-grid">
+      <div class="stat-cell">
+        <div class="stat-num">4</div>
+        <div class="stat-label">Years of integrated coursework</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-num">80<span style="font-size:0.45em;font-weight:400;">hrs</span></div>
+        <div class="stat-label">Required internship experience</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-num">3+</div>
+        <div class="stat-label">Industry certifications available</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-num">NAF</div>
+        <div class="stat-label">National Academy Foundation partner</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-section" aria-hidden="true">
+  <div class="marquee-track">
+    <div class="marquee-item">
+      <span class="marquee-word">Networking</span><span class="marquee-slash">/</span>
+      <span class="marquee-word">Software</span><span class="marquee-slash">/</span>
+      <span class="marquee-word">Web Design</span><span class="marquee-slash">/</span>
+      <span class="marquee-word">Hardware</span><span class="marquee-slash">/</span>
+      <span class="marquee-word">Programming</span><span class="marquee-slash">/</span>
+    </div>
+    <div class="marquee-item">
+      <span class="marquee-word">Networking</span><span class="marquee-slash">/</span>
+      <span class="marquee-word">Software</span><span class="marquee-slash">/</span>
+      <span class="marquee-word">Web Design</span><span class="marquee-slash">/</span>
+      <span class="marquee-word">Hardware</span><span class="marquee-slash">/</span>
+      <span class="marquee-word">Programming</span><span class="marquee-slash">/</span>
+    </div>
+  </div>
+</div>
+
+<!-- PATHWAYS -->
+<section id="pathways">
+  <div class="pathway-header reveal">
+    <div class="section-label">Academic Pathways</div>
+    <h2 class="pathway-heading">Three tracks. One digital future.</h2>
+    <p class="pathway-intro">Students in AOIT take at least one class each year of high school and choose from three pathways aligned to distinct careers in the technology industry.</p>
+  </div>
+
+  <!-- Tech Credit Requirement -->
+  <div class="tech-credit-bar reveal">
+    <svg class="tech-credit-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+    </svg>
+    <div>
+      <div class="tech-credit-title">Maryland Tech Ed Credit — Required for Graduation</div>
+      <div class="tech-credit-body">All students in every pathway must complete a Maryland Tech Ed credit for high school graduation. Choose either <strong>AP Computer Science Principles</strong> (ITC2084A/B, must be taken in Grade 9) or <strong>Foundations of Computer Science</strong> (ITC2083A/B, taken in Grade 9 or completed in Middle School).</div>
+    </div>
+  </div>
+
+  <!-- Accordion Pathways -->
+  <div class="pathway-accordion">
+
+    <!-- Pathway 1: Computer Programming -->
+    <div class="pathway-panel open reveal delay-1">
+      <div class="pathway-panel-header" onclick="togglePanel(this)">
+        <div class="pathway-panel-left">
+          <span class="pathway-panel-num">01</span>
+          <span class="pathway-panel-title">Computer Programming</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:20px;">
+          <div class="pathway-panel-tags">
+            <span class="ptag">Python</span>
+            <span class="ptag">Java</span>
+            <span class="ptag">AP CSA</span>
+          </div>
+          <svg class="pathway-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+      </div>
+      <div class="pathway-panel-body">
+        <div class="pathway-panel-inner">
+          <p class="pathway-desc">Develop software solutions through foundational and advanced programming. Students progress from introductory concepts through object-oriented programming, preparing for the AP Computer Science A exam and real-world software development roles.</p>
+          <table class="course-table">
+            <thead>
+              <tr>
+                <th>Grade</th>
+                <th>Course</th>
+                <th>Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>9th</td>
+                <td>AP Computer Science Principles<span class="course-code">ITC2084A / ITC2084B</span></td>
+                <td>Fulfills MD Tech Ed graduation requirement</td>
+              </tr>
+              <tr>
+                <td>10th</td>
+                <td>Introduction to Computer Science<span class="course-code">ITC2015A / ITC2015B</span></td>
+                <td>Python fundamentals, problem solving</td>
+              </tr>
+              <tr>
+                <td>11th</td>
+                <td>AP Computer Science A<span class="course-code">ITC2016A / ITC2016B</span></td>
+                <td>Java, OOP, AP exam preparation</td>
+              </tr>
+              <tr>
+                <td>12th</td>
+                <td>Advanced Topics in Computer Science<span class="course-code">ITC2017A / ITC2017B</span></td>
+                <td>Capstone projects, advanced algorithms</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pathway 2: Information Resource Design (Web Dev) -->
+    <div class="pathway-panel reveal delay-2">
+      <div class="pathway-panel-header" onclick="togglePanel(this)">
+        <div class="pathway-panel-left">
+          <span class="pathway-panel-num">02</span>
+          <span class="pathway-panel-title">Information Resource Design</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:20px;">
+          <div class="pathway-panel-tags">
+            <span class="ptag">Web Dev</span>
+            <span class="ptag">HTML/CSS</span>
+            <span class="ptag">Design</span>
+          </div>
+          <svg class="pathway-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+      </div>
+      <div class="pathway-panel-body">
+        <div class="pathway-panel-inner">
+          <p class="pathway-desc">Focus on web development, digital media, and user experience design. Students learn to build and publish websites, work with visual design principles, and develop the skills used in today's front-end and multimedia industry roles.</p>
+          <table class="course-table">
+            <thead>
+              <tr>
+                <th>Grade</th>
+                <th>Course</th>
+                <th>Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>9th</td>
+                <td>Foundations of Computer Science<span class="course-code">ITC2083A / ITC2083B</span></td>
+                <td>Fulfills MD Tech Ed graduation requirement</td>
+              </tr>
+              <tr>
+                <td>10th</td>
+                <td>Web Design &amp; Development I<span class="course-code">ITC2050A / ITC2050B</span></td>
+                <td>HTML, CSS, basic JavaScript</td>
+              </tr>
+              <tr>
+                <td>11th</td>
+                <td>Web Design &amp; Development II<span class="course-code">ITC2051A / ITC2051B</span></td>
+                <td>Advanced design, interactivity, publishing</td>
+              </tr>
+              <tr>
+                <td>12th</td>
+                <td>Digital Media &amp; Web Capstone<span class="course-code">ITC2052A / ITC2052B</span></td>
+                <td>Portfolio development, client projects</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pathway 3: Network/Hardware -->
+    <div class="pathway-panel reveal delay-3">
+      <div class="pathway-panel-header" onclick="togglePanel(this)">
+        <div class="pathway-panel-left">
+          <span class="pathway-panel-num">03</span>
+          <span class="pathway-panel-title">Networking &amp; Hardware</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:20px;">
+          <div class="pathway-panel-tags">
+            <span class="ptag">CompTIA A+</span>
+            <span class="ptag">Network+</span>
+            <span class="ptag">CCENT</span>
+          </div>
+          <svg class="pathway-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+      </div>
+      <div class="pathway-panel-body">
+        <div class="pathway-panel-inner">
+          <p class="pathway-desc">Build expertise in computer hardware, operating systems, and network infrastructure. This pathway leads directly to industry-recognized certifications — CompTIA A+, CCENT, and Network+ — that are valued by employers in IT support and network administration.</p>
+          <table class="course-table">
+            <thead>
+              <tr>
+                <th>Grade</th>
+                <th>Course</th>
+                <th>Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>9th</td>
+                <td>Foundations of Computer Science<span class="course-code">ITC2083A / ITC2083B</span></td>
+                <td>Fulfills MD Tech Ed graduation requirement</td>
+              </tr>
+              <tr>
+                <td>10th</td>
+                <td>Computer Maintenance &amp; Networking I<span class="course-code">ITC2060A / ITC2060B</span></td>
+                <td>Hardware fundamentals, CompTIA A+ prep</td>
+              </tr>
+              <tr>
+                <td>11th</td>
+                <td>Computer Maintenance &amp; Networking II<span class="course-code">ITC2061A / ITC2061B</span></td>
+                <td>Network infrastructure, CCENT / Network+ prep</td>
+              </tr>
+              <tr>
+                <td>12th</td>
+                <td>Advanced Networking<span class="course-code">ITC2062A / ITC2062B</span></td>
+                <td>Advanced routing, security, certification exams</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- TIMELINE / INTERNSHIP -->
+<section id="internship">
+  <div class="timeline-inner">
+    <div class="timeline-label reveal">Program Journey</div>
+    <h2 class="timeline-heading reveal">Your four-year path through AOIT</h2>
+    <div class="timeline-steps">
+      <div class="timeline-step reveal delay-1">
+        <div class="step-dot"><div class="step-dot-inner"></div></div>
+        <div class="step-year">Grade 9</div>
+        <div class="step-title">Foundation</div>
+        <div class="step-desc">Introduction to IT concepts, computer systems, and digital tools. Begin pathway exploration and complete Tech Ed graduation requirement.</div>
+      </div>
+      <div class="timeline-step reveal delay-2">
+        <div class="step-dot"><div class="step-dot-inner"></div></div>
+        <div class="step-year">Grade 10</div>
+        <div class="step-title">Development</div>
+        <div class="step-desc">Deep dive into your chosen pathway. Structured coursework in networking, software, or web development. Participate in competitions or hackathons.</div>
+      </div>
+      <div class="timeline-step reveal delay-3">
+        <div class="step-dot"><div class="step-dot-inner"></div></div>
+        <div class="step-year">Grade 11</div>
+        <div class="step-title">Certification</div>
+        <div class="step-desc">Prepare for and sit industry certification exams. Attend resume workshops and mock interviews. Complete an 80-hour internship over the summer.</div>
+      </div>
+      <div class="timeline-step reveal delay-4">
+        <div class="step-dot"><div class="step-dot-inner"></div></div>
+        <div class="step-year">Grade 12</div>
+        <div class="step-title">NAFTrack</div>
+        <div class="step-desc">Earn the NAFTrack Certification from the National Academy Foundation. Complete your internship presentation and attend the AOIT Celebration.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GRADES -->
+<section id="grades">
+  <div class="grades-header reveal">
+    <div class="section-label">Grades &amp; Expectations</div>
+    <h2 class="grades-heading">How your AOIT work is evaluated</h2>
+    <p class="grades-intro">AOIT students receive a grade for their program work if they complete an internship. This grade is tied to a 9th period class during senior year — no class to attend, but graded on cumulative work over all four years.</p>
+    <a href="https://docs.google.com/spreadsheets/d/1bKKI1GuiWUUTBRi5Eu0InU7zrH1DD5WyE1nmHf9PQQg/edit?usp=sharing" target="_blank" class="grades-link">
+      View Complete Grade Breakdown
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+    </a>
+  </div>
+
+  <div class="grade-year-grid">
+    <div class="grade-year-card reveal delay-1">
+      <div class="grade-year-label">Grade 9</div>
+      <div class="grade-year-title">Foundations</div>
+      <ul class="grade-tasks">
+        <li class="grade-task">Give a "Computation Innovation" presentation during homeroom</li>
+      </ul>
+    </div>
+
+    <div class="grade-year-card reveal delay-2">
+      <div class="grade-year-label">Grade 10</div>
+      <div class="grade-year-title">Engagement</div>
+      <ul class="grade-tasks">
+        <li class="grade-task">Participate in one of the following: Computer Programming Competition, Hackathon, Cyber Security Competition, or redesign this AOIT website</li>
+      </ul>
+      <a href="https://docs.google.com/document/d/1_n9DvaC3zBhnZHjmdWsv_BEpZEc6L2koovcLstL50Zw/edit" target="_blank" class="grade-more-link">
+        More info
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+      </a>
+    </div>
+
+    <div class="grade-year-card reveal delay-3">
+      <div class="grade-year-label">Grade 11</div>
+      <div class="grade-year-title">Internship Prep</div>
+      <ul class="grade-tasks">
+        <li class="grade-task">Attend Resume Writing Workshop</li>
+        <li class="grade-task">Complete and submit Getting Started Form, Resume Draft, and Site Info Form</li>
+        <li class="grade-task">Attend Mock Interviews</li>
+      </ul>
+    </div>
+
+    <div class="grade-year-card reveal delay-4">
+      <div class="grade-year-label">Grade 12</div>
+      <div class="grade-year-title">Capstone</div>
+      <ul class="grade-tasks">
+        <li class="grade-task">Complete Internship Presentation</li>
+        <li class="grade-task">Attend the AOIT Celebration</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-left reveal-left">
+    <div class="section-label">Get In Touch</div>
+    <h2 class="contact-heading">Questions about<br>the program?</h2>
+    <p class="contact-sub">Contact our program coordinator for information about course requirements, pathways, internships, or anything else about AOIT at Wootton High School.</p>
+  </div>
+  <div class="contact-right reveal-right">
+    <a href="mailto:James_Turner@mcpsmd.org" class="contact-btn">
+      Email Mr. Turner
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+      </svg>
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">AOIT · Wootton High School · MCPS</div>
+  <div class="footer-copy">© 2025 Wootton High School Academy of Information Technology</div>
+</footer>
+
+<script>
+  // ─── PARALLAX ───
+  const heroTitle = document.querySelector('.hero-title');
+  const heroSub   = document.querySelector('.hero-subtitle');
+  const heroDeco  = document.querySelector('.hero-deco');
+
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY;
+    if (heroTitle) heroTitle.style.transform = `translateX(${y * -0.08}px)`;
+    if (heroSub)   heroSub.style.transform   = `translateX(${y * 0.05}px)`;
+    if (heroDeco)  heroDeco.style.transform  = `translateY(calc(-50% + ${y * 0.15}px))`;
+    checkReveals();
+  });
+
+  // ─── SCROLL REVEAL ───
+  function checkReveals() {
+    document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => {
+      if (el.getBoundingClientRect().top < window.innerHeight * 0.88) {
+        el.classList.add('visible');
+      }
+    });
+  }
+  checkReveals();
+
+  // ─── NAV ACTIVE STATE ───
+  const sections = ['hero','pathways','internship','grades'];
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(id => {
+      const el = document.getElementById(id);
+      if (el && window.scrollY >= el.offsetTop - 100) current = id;
+    });
+    navLinks.forEach(a => {
+      a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+    });
+  });
+
+  // ─── PATHWAY ACCORDION ───
+  function togglePanel(header) {
+    const panel = header.closest('.pathway-panel');
+    const isOpen = panel.classList.contains('open');
+    // close all
+    document.querySelectorAll('.pathway-panel').forEach(p => p.classList.remove('open'));
+    // open clicked if it was closed
+    if (!isOpen) panel.classList.add('open');
+  }
+</script>
+</body>
+</html>
